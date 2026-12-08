@@ -26,3 +26,18 @@ section[id]{scroll-margin-top:72px}
 @media(max-width:680px){.topbar{padding:8px 10px}.topbar nav.chapter-nav{justify-content:flex-start;gap:6px}.topbar nav.chapter-nav a{font-size:11px;padding:6px 11px}section[id]{scroll-margin-top:60px}.hero{padding-top:48px}}
 .presentation{font-size:18px;font-weight:400;margin-bottom:22px}
 @media(max-width:680px){.presentation{font-size:16px;font-weight:400;margin-bottom:18px}.reaction-arrow span{transform:none}}
+
+
+/* Small-screen layout: keep the chapter controls and content inside the viewport. */
+html,body{max-width:100%;overflow-x:hidden}
+.chapter-nav{min-width:0}
+.hero h1{width:100%;word-break:keep-all}
+@media(max-width:680px){
+  .hero h1{font-size:clamp(26px,8vw,42px);letter-spacing:-.075em;padding:8px 4px;white-space:nowrap}
+  .hero-art{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero-art figure{min-width:0}
+  .hero-art figure img{width:100%;height:auto;aspect-ratio:0.92;object-fit:cover}
+  .reaction-grid,.design-grid,.pivot-card{min-width:0}
+  .pivot-card>img,.reaction-source{max-width:100%}
+  .footer-url{max-width:100%;overflow-wrap:anywhere}
+}
